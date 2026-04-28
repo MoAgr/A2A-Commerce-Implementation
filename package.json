@@ -1,0 +1,35 @@
+{
+  "name": "reputation-gated-agent-escrow",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc -b packages/shared packages/agentkit-extensions apps/buyer-agent apps/seller-agent && tsc --project scripts/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "seed": "tsx scripts/seed.ts",
+    "reset": "bash scripts/reset.sh"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.15.33",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "tsx": "^4.21.0",
+    "typescript": "^5.4.5",
+    "unplugin-swc": "^1.5.9",
+    "vitest": "^1.6.0"
+  },
+  "dependencies": {
+    "@coinbase/agentkit": "^0.10.4",
+    "@coinbase/agentkit-langchain": "^0.3.0",
+    "@coinbase/cdp-sdk": "^1.48.2",
+    "bs58": "^6.0.0",
+    "dotenv": "^17.4.2",
+    "reflect-metadata": "^0.2.2",
+    "viem": "^2.48.8",
+    "zod": "^3.23.0"
+  }
+}
