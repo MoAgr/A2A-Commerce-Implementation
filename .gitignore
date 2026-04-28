@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.next/
+out/
+*.tsbuildinfo
+
+# Foundry
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+contracts/lcov.info
+contracts/coverage/
+contracts/.slither-report.json
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Demo state (contains private keys for the agent wallets + reviewer EOAs)
+.demo-state.json
+
+# Claude Code local settings + history
+.claude/
+
+# Internal planning docs — not for public repo
+SPEC.md
+PROMPT.md
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+.history/
+
+docs/
+
+CLAUDE.md
+
+# History rebuild script
+scripts/_history-build.sh
