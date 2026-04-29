@@ -47,3 +47,14 @@ contract ReputationGatedEscrow {
         tradeId = tradeCount++;
         emit TradeCreated(tradeId, msg.sender, seller, amount);
     }
+
+
+    // ── fund ────────────────────────────────────────────────────────────────
+    event TradeFunded(uint256 indexed tradeId);
+
+    /// @notice Fund an escrow trade by transferring USDC
+    function fund(uint256 tradeId) external {
+        Trade storage t = trades[tradeId];
+        IERC20(t.paymentToken).transferFrom(msg.sender, address(this), t.amount);
+        emit TradeFunded(tradeId);
+    }
