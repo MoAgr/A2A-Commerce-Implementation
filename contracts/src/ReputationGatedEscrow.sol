@@ -71,3 +71,18 @@ contract ReputationGatedEscrow {
     function acknowledgeTask(uint256 tradeId) external {
         emit TaskAcknowledged(tradeId);
     }
+
+
+    // ── confirmAndRelease ───────────────────────────────────────────────────
+    event TradeSettled(uint256 indexed tradeId);
+
+    function confirmAndRelease(
+        uint256 tradeId,
+        uint8   starred,
+        uint8   successRate,
+        uint8   responseTime
+    ) external {
+        Trade storage t = trades[tradeId];
+        IERC20(t.paymentToken).transfer(t.seller, t.amount);
+        emit TradeSettled(tradeId);
+    }
