@@ -28,3 +28,22 @@ contract ReputationGatedEscrow {
     mapping(uint256 => Trade) public trades;
     uint256 public tradeCount;
 }
+
+
+    // ── Events ─────────────────────────────────────────────────────────────
+    event TradeCreated(uint256 indexed tradeId, address buyer, address seller, uint96 amount);
+
+    // ── createTrade ─────────────────────────────────────────────────────────
+    /// @notice Create a new escrow trade
+    function createTrade(
+        address seller,
+        address paymentToken,
+        uint96  amount,
+        uint32  minRepScore,
+        uint32  deadline,
+        bool    gatingEnabled
+    ) external returns (uint256 tradeId) {
+        // TODO: implement gating check
+        tradeId = tradeCount++;
+        emit TradeCreated(tradeId, msg.sender, seller, amount);
+    }
