@@ -86,3 +86,24 @@ contract ReputationGatedEscrow {
         IERC20(t.paymentToken).transfer(t.seller, t.amount);
         emit TradeSettled(tradeId);
     }
+
+
+    // ── cancel / reclaim / autoRelease ──────────────────────────────────────
+    event TradeCancelled(uint256 indexed tradeId);
+    event FundsReclaimed(uint256 indexed tradeId);
+    event AutoReleased(uint256 indexed tradeId);
+
+    function cancel(uint256 tradeId) external {
+        emit TradeCancelled(tradeId);
+    }
+
+    function reclaim(uint256 tradeId) external {
+        Trade storage t = trades[tradeId];
+        IERC20(t.paymentToken).transfer(t.buyer, t.amount);
+        emit FundsReclaimed(tradeId);
+    }
+
+    function autoRelease(uint256 tradeId) external {
+        emit AutoReleased(tradeId);
+    }
+}
