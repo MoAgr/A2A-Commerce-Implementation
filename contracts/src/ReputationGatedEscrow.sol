@@ -58,3 +58,16 @@ contract ReputationGatedEscrow {
         IERC20(t.paymentToken).transferFrom(msg.sender, address(this), t.amount);
         emit TradeFunded(tradeId);
     }
+
+
+    // ── deliverTask / acknowledgeTask ───────────────────────────────────────
+    event TaskDelivered(uint256 indexed tradeId, string contentURI);
+    event TaskAcknowledged(uint256 indexed tradeId);
+
+    function deliverTask(uint256 tradeId, string calldata contentURI) external {
+        emit TaskDelivered(tradeId, contentURI);
+    }
+
+    function acknowledgeTask(uint256 tradeId) external {
+        emit TaskAcknowledged(tradeId);
+    }
