@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.25;
+
+import {IERC20} from "./interfaces/IERC20.sol";
+import {IIdentityRegistry} from "./interfaces/IIdentityRegistry.sol";
+import {IReputationRegistry} from "./interfaces/IReputationRegistry.sol";
+import {TradeLib} from "./libraries/TradeLib.sol";
+
+/// @title ReputationGatedEscrow
+/// @notice Escrow contract gating seller access by on-chain reputation score
+contract ReputationGatedEscrow {
+    using TradeLib for TradeLib.TradeState;
+
+    struct Trade {
+        address buyer;
+        address seller;
+        address paymentToken;
+        uint96  amount;
+        uint32  minRepScore;
+        uint32  deadline;
+        uint8   state;
+        bool    gatingEnabled;
+    }
+
+    IIdentityRegistry public immutable identityRegistry;
+    IReputationRegistry public immutable reputationRegistry;
+
+    mapping(uint256 => Trade) public trades;
+    uint256 public tradeCount;
+}
