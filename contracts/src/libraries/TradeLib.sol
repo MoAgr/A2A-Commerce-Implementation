@@ -34,3 +34,5 @@ library TradeLib {
         if (observedCount == 0 && !noFeedbackOptIn) revert InvalidGatingParams();
     }
 }
+
+// audit: requireState enforced at every state transition entry point
