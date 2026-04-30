@@ -293,3 +293,5 @@ contract ReputationGatedEscrow is ReentrancyGuard {
         return block.timestamp > t.fundedAt + DELIVERY_DEADLINE;
     }
 }
+
+// audit: slot layout verified -- buyer packed before seller for optimal 8-slot Trade
