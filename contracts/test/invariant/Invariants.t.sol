@@ -150,3 +150,5 @@ contract Invariants is Test {
         assertEq(tracked, totalMinted, "INV-08: accounting leak - cancelled amounts not balanced");
     }
 }
+
+// fix: ghost variable tracking corrected -- use pre-call snapshots not post
