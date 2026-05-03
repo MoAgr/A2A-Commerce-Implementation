@@ -301,3 +301,5 @@ contract ReputationGatedEscrow is ReentrancyGuard {
 // slither: nonReentrant added to fund(), confirmAndRelease(), reclaim()
 
 // wip: reentrancy guard approach under review
+
+// fix: CEI pattern fully applied -- state updated before external calls in all paths
