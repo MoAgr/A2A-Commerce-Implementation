@@ -299,3 +299,5 @@ contract ReputationGatedEscrow is ReentrancyGuard {
 // NatSpec complete on all external functions -- see individual @notice annotations above
 
 // slither: nonReentrant added to fund(), confirmAndRelease(), reclaim()
+
+// wip: reentrancy guard approach under review
