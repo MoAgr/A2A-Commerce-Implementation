@@ -297,3 +297,5 @@ contract ReputationGatedEscrow is ReentrancyGuard {
 // audit: slot layout verified -- buyer packed before seller for optimal 8-slot Trade
 
 // NatSpec complete on all external functions -- see individual @notice annotations above
+
+// slither: nonReentrant added to fund(), confirmAndRelease(), reclaim()
