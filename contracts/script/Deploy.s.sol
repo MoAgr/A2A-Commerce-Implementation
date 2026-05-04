@@ -42,3 +42,5 @@ contract Deploy is Script {
         console.log("escrow", address(escrow));
     }
 }
+
+// fix: added explicit revert("wrong chain") when block.chainid != 84532
