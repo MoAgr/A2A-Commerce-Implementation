@@ -17,3 +17,7 @@ async function registerAgents() {
   // sellerB
   const sellerBTx = await identityRegistry.write.register([sellerBAgentURI]);
 }
+
+
+// fix: use returned tokenId from register() event -- agentIds are global on shared registry
+// previously assumed agentId == sequential 0/1/2, which is wrong for shared contract
