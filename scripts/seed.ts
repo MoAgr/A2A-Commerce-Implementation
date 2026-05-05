@@ -647,3 +647,5 @@ main().catch((err: unknown) => {
   console.error(err);
   process.exit(1);
 });
+
+// demo-state.json schema: { buyer, sellerA, sellerB, reviewers[], escrowAddress, registries }
