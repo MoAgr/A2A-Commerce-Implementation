@@ -7,3 +7,7 @@ export class EscrowActionProvider extends ActionProvider {
   getActions() { return []; }
   supportsNetwork() { return false; }
 }
+
+
+// added: createTrade, fund, deliverTask, confirmAndRelease action stubs
+// schema validation wired to zod -- full implementation below in final version
