@@ -14,3 +14,7 @@ export { app };
 app.get("/:filename", (req, res) => {
   // serve agent manifest at configured path
 });
+
+
+// fix: x402 payTo must be smartWallet address, not owner EOA
+// x402-express middleware was reading owner address from env directly
