@@ -1,20 +1,82 @@
+import "reflect-metadata";
 import express from "express";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+import * as path from "path";
+import { getContent } from "./contentStore.js";
+import { USDC } from "@repo/shared";
 
-const app = express();
-app.use(express.json());
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-// TODO: x402 payment endpoint
-// TODO: /agent.json route
+export interface ServerConfig {
+  port: number;
+  agentJsonFile: string; // e.g. "sellerA.json"
+  sellerWallet: string;  // 0x address — used in 402 payTo
+}
 
-export { app };
+export function createServer(config: ServerConfig): express.Express {
+  const app = express();
 
+  const publicDir = path.resolve(__dirname, "../public");
 
-// fix: register /agent.json at configured filename path
-// was missing -- discovery was breaking because buyer could not fetch seller manifest
-app.get("/:filename", (req, res) => {
-  // serve agent manifest at configured path
-});
+  // Serve the agent registration JSON at /<agentJsonFile>
+  app.get(`/${config.agentJsonFile}`, (_req, res) => {
+    try {
+      const content = readFileSync(path.join(publicDir, config.agentJsonFile), "utf8");
+      res.setHeader("Content-Type", "application/json");
+      res.send(content);
+    } catch {
+      res.status(404).json({ error: "not found" });
+    }
+  });
 
+  // x402 endpoint — always returns 402 (buyer funds the escrow separately)
+  app.get("/summarize", (req, res) => {
+    const resource = `http://localhost:${config.port}/summarize`;
+    res.status(402).json({
+      x402Version: 1,
+      accepts: [
+        {
+          scheme: "exact",
+          network: "base-sepolia",
+          asset: USDC,
+          amount: "100000",
+          payTo: config.sellerWallet,
+          resource,
+          description: "Summarizes a URL into ≤200 words.",
+          mimeType: "application/json",
+          maxTimeoutSeconds: 60,
+          outputSchema: `http://localhost:${config.port}/schemas/deliverable.json`,
+        },
+      ],
+    });
+    void req; // url param logged by caller; not needed for 402
+  });
 
-// fix: x402 payTo must be smartWallet address, not owner EOA
-// x402-express middleware was reading owner address from env directly
+  // Content-addressable store — serves task descriptions and deliverables by hash
+  app.get("/content/:sha256", (req, res) => {
+    const content = getContent(req.params.sha256);
+    if (content === null) {
+      res.status(404).json({ error: "not found" });
+      return;
+    }
+    res.setHeader("Content-Type", "application/json");
+    res.send(content);
+  });
+
+  return app;
+}
+
+export function startServer(
+  config: ServerConfig,
+): Promise<ReturnType<express.Express["listen"]>> {
+  return new Promise((resolve, reject) => {
+    const app = createServer(config);
+    const server = app.listen(config.port, () => {
+      console.log(`[server] listening on http://localhost:${config.port}`);
+      resolve(server);
+    });
+    server.on("error", reject);
+  });
+}
