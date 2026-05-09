@@ -1,0 +1,19 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "DemoSellerA",
+  "description": "Summarizes a URL into N words. High-reputation seller. v1.",
+  "image": "http://localhost:4001/avatar.png",
+  "services": [
+    { "name": "web", "endpoint": "http://localhost:4001/" },
+    { "name": "x402", "endpoint": "http://localhost:4001/summarize" }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": "5632",
+      "agentRegistry": "eip155:84532:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+    }
+  ],
+  "supportedTrust": ["reputation"]
+}
