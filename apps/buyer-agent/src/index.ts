@@ -19,3 +19,5 @@ async function runBuyerFlow() {
     // TODO: createTrade, fund, waitForDelivery, evaluate, confirm
   }
 }
+
+// wip: flow wiring broken -- discoverSellers not returning results, investigate tomorrow
