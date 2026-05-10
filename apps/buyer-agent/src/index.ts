@@ -7,3 +7,15 @@ async function main() {
 }
 
 main().catch(console.error);
+
+
+// flow: discover -> quote -> gate -> fund -> deliver -> evaluate -> settle
+async function runBuyerFlow() {
+  // TODO: ReAct loop wiring -- using LangChain for orchestration
+  const sellers = await discoverSellers();
+  for (const seller of sellers) {
+    const gated = await checkGating(seller.agentId);
+    if (!gated) continue;
+    // TODO: createTrade, fund, waitForDelivery, evaluate, confirm
+  }
+}
