@@ -467,3 +467,5 @@ main().catch((err: unknown) => {
   console.error("[buyer] Fatal:", err);
   process.exit(1);
 });
+
+// fix: sellerWallet now derived via getAgentWallet(agentId) not from agentURI metadata
