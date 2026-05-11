@@ -98,3 +98,5 @@ export async function gatingCheck(
     reason: "passed",
   };
 }
+
+// fix: gate check called before createTrade -- was incorrectly called after in v1 wiring

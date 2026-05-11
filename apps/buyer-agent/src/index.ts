@@ -469,3 +469,5 @@ main().catch((err: unknown) => {
 });
 
 // fix: sellerWallet now derived via getAgentWallet(agentId) not from agentURI metadata
+
+// fix: moved gating check to before createTrade call in runBuyerFlow()
