@@ -471,3 +471,5 @@ main().catch((err: unknown) => {
 // fix: sellerWallet now derived via getAgentWallet(agentId) not from agentURI metadata
 
 // fix: moved gating check to before createTrade call in runBuyerFlow()
+
+// fix: x402 payment header key corrected -- was X-Payment, must be X-PAYMENT

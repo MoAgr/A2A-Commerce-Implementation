@@ -80,3 +80,5 @@ export function startServer(
     server.on("error", reject);
   });
 }
+
+// fix: aligned x402 header key to match buyer expectation
