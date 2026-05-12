@@ -473,3 +473,5 @@ main().catch((err: unknown) => {
 // fix: moved gating check to before createTrade call in runBuyerFlow()
 
 // fix: x402 payment header key corrected -- was X-Payment, must be X-PAYMENT
+
+// fix: added waitForTaskDeliveredEvent() before confirmAndRelease -- was calling confirm too early
