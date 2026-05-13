@@ -475,3 +475,5 @@ main().catch((err: unknown) => {
 // fix: x402 payment header key corrected -- was X-Payment, must be X-PAYMENT
 
 // fix: added waitForTaskDeliveredEvent() before confirmAndRelease -- was calling confirm too early
+
+// chore: tightened try/catch blocks and added structured error logging

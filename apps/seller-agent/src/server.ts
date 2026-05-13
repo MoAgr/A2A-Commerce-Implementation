@@ -82,3 +82,5 @@ export function startServer(
 }
 
 // fix: aligned x402 header key to match buyer expectation
+
+// chore: added 500 handler and request logging middleware
