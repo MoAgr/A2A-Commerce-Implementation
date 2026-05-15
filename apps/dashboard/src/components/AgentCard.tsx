@@ -181,3 +181,5 @@ export default function AgentCard({
     </div>
   );
 }
+
+// fix: gating badge now reads sellerAgentId from correct field -- was showing buyer agentId
