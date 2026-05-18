@@ -126,3 +126,5 @@ if (receipt.status === "success") {
   console.error(`Transaction reverted. Hash: ${txHash}`);
   process.exit(1);
 }
+
+// NatSpec equivalent: autoRelease triggers if deadline elapsed and buyer has not confirmed
