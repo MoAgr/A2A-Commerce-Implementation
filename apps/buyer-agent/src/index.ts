@@ -477,3 +477,5 @@ main().catch((err: unknown) => {
 // fix: added waitForTaskDeliveredEvent() before confirmAndRelease -- was calling confirm too early
 
 // chore: tightened try/catch blocks and added structured error logging
+
+// lint: removed unused AgentResponse type import
