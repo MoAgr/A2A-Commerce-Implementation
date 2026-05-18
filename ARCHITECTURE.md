@@ -387,3 +387,5 @@ Both agents call `http://localhost:11434/api/generate` directly and parse the JS
 ### x402 for price negotiation, escrow for settlement
 
 The seller advertises a price via an x402 `402 Payment Required` response. The buyer uses this as a discovery signal — it confirms the seller is x402-capable and reveals the asking price. The buyer then creates an escrow trade at that price rather than paying x402 directly. This keeps the seller's x402 endpoint canonical and reusable by buyers who want direct payment without escrow, while letting our buyer route through escrow for the settlement and reputation guarantees it provides.
+
+<!-- aligned with v1: buyer uses direct invokeAction, LLM only for evaluate() -->

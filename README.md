@@ -268,3 +268,5 @@ MIT — see [LICENSE](LICENSE).
 Independent work. Not affiliated with Anthropic, Coinbase, or Base.
 
 Standards referenced: [ERC-8004](https://eips.ethereum.org/EIPS/eip-8004) · [x402](https://x402.org) · [AgentKit](https://docs.cdp.coinbase.com/agentkit/docs/welcome) · [CDP Smart Wallets](https://docs.cdp.coinbase.com/smart-wallets/docs/welcome)
+
+<!-- v1 implementation note: ReAct loop replaced with direct invokeAction per §2.3 -->
